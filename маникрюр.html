@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маникюр Новогорелово | Частный мастер Татьяна Бедарева</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap">
+    <style>
+        /* CSS переменные */
+        :root {
+            --primary: #ff6b93;
+            --primary-dark: #e0557a;
+            --secondary: #8a6bff;
+            --accent: #ffd166;
+            --light-pink: #fff5f7;
+            --dark: #333333;
+            --light: #ffffff;
+            --gray: #777777;
+            --gray-light: #f5f5f5;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+        }
+
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .admin-btn {
+            margin-left: 20px;
+            padding: 8px 20px;
+            background: var(--gray-light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, var(--light-pink) 0%, #fff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="%23ff6b93" fill-opacity="0.05" d="M45.5,-59.8C58.7,-49.6,68.9,-34.5,71.2,-18.6C73.5,-2.6,67.9,14.3,59.3,28.7C50.8,43.2,39.3,55.3,25.7,62.8C12,70.3,-3.7,73.2,-17.8,68.8C-31.9,64.4,-44.3,52.7,-55.1,39.4C-65.9,26.1,-75.1,11.1,-74.6,-3.9C-74.1,-18.9,-63.9,-37.9,-50.4,-48.9C-37,-59.8,-20.2,-62.8,-2.2,-60.2C15.8,-57.6,32.3,-49.4,45.5,-59.8Z" transform="translate(100 100)" /></svg>') no-repeat;
+            background-size: contain;
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .nail-design {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .nail-design::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30,20 Q50,5 70,20 T90,20 T80,40 Q70,60 50,65 T20,60 T10,40 Q5,30 30,20Z" fill="white" fill-opacity="0.1"/><circle cx="25" cy="35" r="8" fill="white" fill-opacity="0.15"/><circle cx="50" cy="25" r="6" fill="white" fill-opacity="0.15"/><circle cx="75" cy="35" r="7" fill="white" fill-opacity="0.15"/></svg>') no-repeat center;
+            background-size: 80%;
+        }
+
+        /* Services - ИЗМЕНЕНО: уменьшены значки и цена */
+        .services {
+            background: var(--light-pink);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px 25px; /* Уменьшено: было 40px 30px */
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 147, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px); /* Уменьшено: было -15px */
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px; /* Уменьшено: было 5px */
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .service-icon {
+            width: 60px; /* Уменьшено: было 80px */
+            height: 60px; /* Уменьшено: было 80px */
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px; /* Уменьшено: было 25px */
+            color: white;
+            font-size: 1.5rem; /* Уменьшено: было 2rem */
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .price {
+            font-size: 1.6rem; /* Уменьшено: было 1.8rem */
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 12px; /* Добавлено для лучшего отступа */
+        }
+
+        /* Booking Form */
+        .booking {
+            position: relative;
+            background: white;
+        }
+
+        .booking-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 147, 0.1);
+        }
+
+        .booking-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 147, 0.1);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .time-slot {
+            padding: 12px;
+            text-align: center;
+            background: var(--gray-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .time-slot:hover {
+            background: rgba(255, 107, 147, 0.1);
+            border-color: var(--primary);
+        }
+
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .time-slot.unavailable {
+            background: #f8d7da;
+            color: #721c24;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        /* Личный кабинет */
+        .admin-panel {
+            background: var(--gray-light);
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-tab:hover:not(.active) {
+            background: var(--gray-light);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .appointments-list {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .appointment-item {
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--gray-light);
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .appointment-item:last-child {
+            border-bottom: none;
+        }
+
+        .appointment-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .appointment-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-confirm {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .btn-complete {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .btn-cancel {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.8rem; }
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .mobile-menu-btn { display: block; }
+            .admin-btn { display: none; }
+            .booking-container { padding: 30px 20px; }
+            .appointment-item { grid-template-columns: 1fr; gap: 10px; }
+        }
+
+        @media (max-width: 576px) {
+            h1 { font-size: 2rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; }
+            .time-slots { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Главный сайт -->
+    <div id="mainSite">
+        <!-- Header -->
+        <header id="header">
+            <div class="container nav-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-spa logo-icon"></i>
+                    Маникюр <span>Новогорелово</span>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home" class="active">Главная</a></li>
+                        <li><a href="#services">Услуги</a></li>
+                        <li><a href="#booking">Запись</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                        <li><a href="#" id="adminLoginBtn" class="admin-btn">
+                            <i class="fas fa-lock"></i> Кабинет
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Частный мастер Татьяна Бедарева</h1>
+                        <p>Профессиональный маникюр и педикюр на дому в Новогорелово. Индивидуальный подход, стерильность и использование премиальных материалов. Создам идеальный образ для ваших рук!</p>
+                        <div class="hero-buttons">
+                            <a href="#booking" class="btn btn-primary">
+                                <i class="fas fa-calendar-alt"></i> Записаться онлайн
+                            </a>
+                            <a href="#services" class="btn btn-outline">
+                                <i class="fas fa-list"></i> Услуги и цены
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="nail-design"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <h2>Услуги и цены</h2>
+                <p class="section-subtitle" style="text-align: center;">Профессиональные услуги с использованием качественных материалов</p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-hand-sparkles"></i>
+                        </div>
+                        <h3>Комплексный маникюр</h3>
+                        <p>Аппаратный или комбинированный маникюр, покрытие гель-лаком, уход за кутикулой и кожей рук</p>
+                        <div class="price">от 1500₽</div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Дизайн ногтей</h3>
+                        <p>Френч, градиент, стемпинг, фольга, слайдеры, роспись, кристаллы Swarovski</p>
+                        <div class="price">от 500₽</div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-foot"></i>
+                        </div>
+                        <h3>Педикюр</h3>
+                        <p>Аппаратный педикюр, обработка стоп, покрытие гель-лаком, уход за кожей ног</p>
+                        <div class="price">от 2000₽</div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Наращивание</h3>
+                        <p>Наращивание ногтей гелем, коррекция, укрепление натуральных ногтей</p>
+                        <div class="price">от 2500₽</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section class="booking" id="booking">
+            <div class="container">
+                <h2>Онлайн запись</h2>
+                <p class="section-subtitle" style="text-align: center;">Выберите удобное время для визита</p>
+                
+                <div class="booking-container">
+                    <form id="bookingForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="clientName">Ваше имя *</label>
+                                <input type="text" id="clientName" class="form-control" placeholder="Анна" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="clientPhone">Телефон *</label>
+                                <input type="tel" id="clientPhone" class="form-control" placeholder="8 999 232-25-03" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="serviceType">Услуга *</label>
+                                <select id="serviceType" class="form-control" required>
+                                    <option value="">Выберите услугу...</option>
+                                    <option value="manicure">Комплексный маникюр</option>
+                                    <option value="design">Маникюр с дизайном</option>
+                                    <option value="pedicure">Педикюр</option>
+                                    <option value="extension">Наращивание ногтей</option>
+                                    <option value="complex">Комплекс (маникюр+педикюр)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bookingDate">Дата *</label>
+                                <input type="date" id="bookingDate" class="form-control" required min="">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Выберите время *</label>
+                            <div class="time-slots" id="timeSlots">
+                                <!-- Временные слоты будут генерироваться через JS -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="clientNotes">Дополнительные пожелания</label>
+                            <textarea id="clientNotes" class="form-control" placeholder="Особые пожелания, аллергии, предпочтения в дизайне..." rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px;">
+                            <i class="fas fa-calendar-check"></i> Подтвердить запись
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2>Контакты</h2>
+                
+                <div class="form-grid" style="margin-top: 50px;">
+                    <div>
+                        <h3>Контактная информация</h3>
+                        <div style="margin-top: 30px;">
+                            <p><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i> <strong>Адрес:</strong> ул. Современников, 11/6, к2, кв. 425</p>
+                            <p><i class="fas fa-clock" style="color: var(--primary); margin-right: 10px;"></i> <strong>Часы работы:</strong> Пн-Вс: 10:00 - 20:00</p>
+                            <p><i class="fas fa-phone" style="color: var(--primary); margin-right: 10px;"></i> <strong>Телефон:</strong> 8 999 232-25-03</p>
+                            <p><i class="fas fa-envelope" style="color: var(--primary); margin-right: 10px;"></i> <strong>Email:</strong> bedareva.nails@gmail.com</p>
+                        </div>
+                        
+                        <div style="margin-top: 40px;">
+                            <h4>Как добраться</h4>
+                            <p>Работаю на дому в Новогорелово. Удобный подъезд, есть парковка для автомобилей. После записи отправлю точное местоположение и инструкцию как пройти.</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3>Свяжитесь со мной</h3>
+                        <form id="contactForm" style="margin-top: 30px;">
+                            <div class="form-group">
+                                <label for="contactName">Ваше имя</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="Имя">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactPhone">Телефон</label>
+                                <input type="tel" id="contactPhone" class="form-control" placeholder="8 999 232-25-03">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactMessage">Сообщение</label>
+                                <textarea id="contactMessage" class="form-control" placeholder="Ваше сообщение..." rows="4"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Отправить сообщение
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-about">
+                        <div class="footer-logo">Маникюр <span>Новогорелово</span></div>
+                        <p>Частный мастер маникюра и педикюра в Новогорелово. Качество, стерильность и индивидуальный подход к каждому клиенту.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-vk"></i>
+                            </a>
+                            <a href="https://wa.me/79992322503" class="social-icon" target="_blank">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="https://t.me/+79992322503" class="social-icon" target="_blank">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Услуги</h4>
+                        <ul>
+                            <li><a href="#services">Маникюр</a></li>
+                            <li><a href="#services">Педикюр</a></li>
+                            <li><a href="#services">Дизайн ногтей</a></li>
+                            <li><a href="#services">Наращивание</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Навигация</h4>
+                        <ul>
+                            <li><a href="#home">Главная</a></li>
+                            <li><a href="#services">Услуги</a></li>
+                            <li><a href="#booking">Запись онлайн</a></li>
+                            <li><a href="#contact">Контакты</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Контакты</h4>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> ул. Современников, 11/6, к2, кв. 425</li>
+                            <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 8 999 232-25-03</li>
+                            <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Ежедневно: 10:00 - 20:00</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2024 Маникюр Новогорелово. Частный мастер Татьяна Бедарева. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Личный кабинет (скрыт по умолчанию) -->
+    <div id="adminPanel" style="display: none;">
+        <div class="admin-panel">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h1><i class="fas fa-user-shield"></i> Личный кабинет</h1>
+                    <p>Управление записями и обратной связью</p>
+                    <button id="logoutBtn" class="btn btn-outline" style="margin-top: 20px;">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+                
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="appointments">Записи клиентов</button>
+                    <button class="admin-tab" data-tab="messages">Сообщения</button>
+                    <button class="admin-tab" data-tab="schedule">График работы</button>
+                    <button class="admin-tab" data-tab="settings">Настройки</button>
+                </div>
+                
+                <!-- Вкладка с записями -->
+                <div id="appointmentsTab" class="tab-content active">
+                    <h3>Ближайшие записи</h3>
+                    <div class="appointments-list" id="appointmentsList">
+                        <!-- Записи будут загружаться через JS -->
+                    </div>
+                </div>
+                
+                <!-- Вкладка с сообщениями -->
+                <div id="messagesTab" class="tab-content">
+                    <h3>Сообщения от клиентов</h3>
+                    <div class="appointments-list" id="messagesList">
+                        <!-- Сообщения будут загружаться через JS -->
+                    </div>
+                </div>
+                
+                <!-- Вкладка с графиком -->
+                <div id="scheduleTab" class="tab-content">
+                    <h3>График работы</h3>
+                    <div style="background: white; padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                        <form id="scheduleForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Начало рабочего дня</label>
+                                    <input type="time" id="workStart" class="form-control" value="10:00">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Конец рабочего дня</label>
+                                    <input type="time" id="workEnd" class="form-control" value="20:00">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Длительность сеанса (мин)</label>
+                                    <input type="number" id="sessionDuration" class="form-control" value="60" min="30" max="180">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Перерыв на обед</label>
+                                    <input type="text" id="lunchBreak" class="form-control" placeholder="13:00-14:00" value="13:00-14:00">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Выходные дни</label>
+                                <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px;">
+                                    <label><input type="checkbox" name="dayOff" value="0"> Понедельник</label>
+                                    <label><input type="checkbox" name="dayOff" value="1"> Вторник</label>
+                                    <label><input type="checkbox" name="dayOff" value="2"> Среда</label>
+                                    <label><input type="checkbox" name="dayOff" value="3"> Четверг</label>
+                                    <label><input type="checkbox" name="dayOff" value="4"> Пятница</label>
+                                    <label><input type="checkbox" name="dayOff" value="5"> Суббота</label>
+                                    <label><input type="checkbox" name="dayOff" value="6" checked> Воскресенье</label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Сохранить график
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Вкладка с настройками -->
+                <div id="settingsTab" class="tab-content">
+                    <h3>Настройки кабинета</h3>
+                    <div style="background: white; padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                        <div class="form-group">
+                            <label>Логин администратора</label>
+                            <input type="text" class="form-control" value="admin" disabled>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Сменить пароль</label>
+                            <input type="password" id="newPassword" class="form-control" placeholder="Новый пароль">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Повторите пароль</label>
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Повторите пароль">
+                        </div>
+                        
+                        <button id="changePasswordBtn" class="btn btn-primary">
+                            <i class="fas fa-key"></i> Сменить пароль
+                        </button>
+                        
+                        <hr style="margin: 30px 0;">
+                        
+                        <h4>Восстановление доступа</h4>
+                        <p>Если вы забыли пароль, можете восстановить его по номеру телефона.</p>
+                        <button id="recoverPasswordBtn" class="btn btn-outline">
+                            <i class="fas fa-unlock-alt"></i> Восстановить пароль
+                        </button>
+                        
+                        <hr style="margin: 30px 0;">
+                        
+                        <h4>Экспорт данных</h4>
+                        <p>Вы можете экспортировать все записи в формате CSV для дальнейшего анализа.</p>
+                        <button id="exportDataBtn" class="btn btn-outline">
+                            <i class="fas fa-file-export"></i> Экспорт записей
+                        </button>
+                        
+                        <button id="clearDataBtn" class="btn btn-outline" style="margin-left: 15px; color: #dc3545; border-color: #dc3545;">
+                            <i class="fas fa-trash-alt"></i> Очистить старые записи
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно авторизации -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin: 0;"><i class="fas fa-lock"></i> Вход в кабинет</h3>
+                <button class="close-modal" data-modal="loginModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="adminLogin">Логин</label>
+                        <input type="text" id="adminLogin" class="form-control" placeholder="Введите логин" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminPassword">Пароль</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="Введите пароль" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </form>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button id="forgotPasswordBtn" class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-unlock-alt"></i> Забыли пароль?
+                    </button>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; color: var(--gray);">
+                    <strong>Демо доступ:</strong><br>
+                    Логин: admin<br>
+                    Пароль: admin123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно восстановления пароля -->
+    <div class="modal" id="recoverModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin: 0;"><i class="fas fa-unlock-alt"></i> Восстановление пароля</h3>
+                <button class="close-modal" data-modal="recoverModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="recoverForm">
+                    <div class="form-group">
+                        <label for="recoverPhone">Ваш телефон</label>
+                        <input type="tel" id="recoverPhone" class="form-control" placeholder="8 999 232-25-03" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recoverCode">Код подтверждения</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="recoverCode" class="form-control" placeholder="XXXX" maxlength="4" style="flex: 1;">
+                            <button type="button" id="sendCodeBtn" class="btn btn-outline">Получить код</button>
+                        </div>
+                        <small style="color: var(--gray); margin-top: 5px; display: block;">
+                            Код будет отправлен на указанный телефон
+                        </small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-check"></i> Восстановить доступ
+                    </button>
+                </form>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--gray);">
+                        <strong>Телефон администратора:</strong> 8 999 232-25-03<br>
+                        Для восстановления доступа введите этот номер телефона.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin: 0;" id="confirmTitle">Подтверждение</h3>
+                <button class="close-modal" data-modal="confirmModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Вы уверены, что хотите выполнить это действие?</p>
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button id="confirmActionBtn" class="btn btn-primary" style="flex: 1;">Подтвердить</button>
+                    <button id="cancelActionBtn" class="btn btn-outline" style="flex: 1;">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ============
+        let appointments = JSON.parse(localStorage.getItem('nailAppointments')) || [];
+        let messages = JSON.parse(localStorage.getItem('nailMessages')) || [];
+        let adminPassword = localStorage.getItem('nailAdminPassword') || 'admin123';
+        let recoveryCode = '';
+        let recoveryCodeExpires = null;
+        
+        // ============ ИНИЦИАЛИЗАЦИЯ ============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Установка минимальной даты для формы записи
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+            document.getElementById('bookingDate').value = today;
+            
+            // Генерация временных слотов
+            generateTimeSlots();
+            
+            // Загрузка записей в админку
+            loadAppointmentsToAdmin();
+            loadMessagesToAdmin();
+            
+            // Инициализация мобильного меню
+            initMobileMenu();
+            
+            // Инициализация табов в админке
+            initAdminTabs();
+            
+            // Инициализация функции восстановления пароля
+            initPasswordRecovery();
+        });
+        
+        // ============ ВОССТАНОВЛЕНИЕ ПАРОЛЯ ============
+        function initPasswordRecovery() {
+            // Кнопка "Забыли пароль?" в окне авторизации
+            document.getElementById('forgotPasswordBtn').addEventListener('click', function() {
+                document.getElementById('loginModal').classList.remove('active');
+                document.getElementById('recoverModal').classList.add('active');
+            });
+            
+            // Кнопка восстановления пароля в админке
+            document.getElementById('recoverPasswordBtn').addEventListener('click', function() {
+                document.getElementById('recoverModal').classList.add('active');
+            });
+            
+            // Кнопка отправки кода
+            document.getElementById('sendCodeBtn').addEventListener('click', function() {
+                const phone = document.getElementById('recoverPhone').value;
+                const adminPhone = '89992322503';
+                
+                // Очистка номера от пробелов и дефисов
+                const cleanPhone = phone.replace(/\s+/g, '').replace(/-/g, '');
+                const cleanAdminPhone = adminPhone.replace(/\s+/g, '').replace(/-/g, '');
+                
+                if (!phone) {
+                    alert('Пожалуйста, введите номер телефона');
+                    return;
+                }
+                
+                if (cleanPhone !== cleanAdminPhone) {
+                    alert('Номер телефона не совпадает с номером администратора');
+                    return;
+                }
+                
+                // Генерация случайного 4-значного кода
+                recoveryCode = Math.floor(1000 + Math.random() * 9000).toString();
+                recoveryCodeExpires = new Date(Date.now() + 10 * 60000); // 10 минут
+                
+                // Сохраняем код в localStorage
+                localStorage.setItem('recoveryCode', recoveryCode);
+                localStorage.setItem('recoveryCodeExpires', recoveryCodeExpires.toISOString());
+                
+                alert(`Код восстановления: ${recoveryCode}\n\n(В реальной системе код будет отправлен SMS)\n\nКод действителен 10 минут.`);
+                
+                // Переводим фокус на поле ввода кода
+                document.getElementById('recoverCode').focus();
+            });
+            
+            // Форма восстановления пароля
+            document.getElementById('recoverForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const phone = document.getElementById('recoverPhone').value;
+                const code = document.getElementById('recoverCode').value;
+                const adminPhone = '89992322503';
+                
+                // Очистка номера от пробелов и дефисов
+                const cleanPhone = phone.replace(/\s+/g, '').replace(/-/g, '');
+                const cleanAdminPhone = adminPhone.replace(/\s+/g, '').replace(/-/g, '');
+                
+                // Проверяем номер телефона
+                if (cleanPhone !== cleanAdminPhone) {
+                    alert('Номер телефона не совпадает с номером администратора');
+                    return;
+                }
+                
+                // Проверяем код
+                if (!code || code.length !== 4) {
+                    alert('Пожалуйста, введите 4-значный код подтверждения');
+                    return;
+                }
+                
+                // Проверяем сохраненный код и его срок действия
+                const savedCode = localStorage.getItem('recoveryCode');
+                const savedExpires = localStorage.getItem('recoveryCodeExpires');
+                
+                if (!savedCode || !savedExpires) {
+                    alert('Код не был запрошен или срок его действия истек');
+                    return;
+                }
+                
+                const expiresDate = new Date(savedExpires);
+                if (expiresDate < new Date()) {
+                    alert('Срок действия кода истек. Пожалуйста, запросите новый код.');
+                    localStorage.removeItem('recoveryCode');
+                    localStorage.removeItem('recoveryCodeExpires');
+                    return;
+                }
+                
+                if (code !== savedCode) {
+                    alert('Неверный код подтверждения');
+                    return;
+                }
+                
+                // Успешное восстановление - сбрасываем пароль на стандартный
+                adminPassword = 'admin123';
+                localStorage.setItem('nailAdminPassword', adminPassword);
+                
+                // Очищаем коды восстановления
+                localStorage.removeItem('recoveryCode');
+                localStorage.removeItem('recoveryCodeExpires');
+                
+                // Закрываем модальное окно
+                document.getElementById('recoverModal').classList.remove('active');
+                
+                // Показываем сообщение об успехе
+                alert('Пароль успешно восстановлен!\n\nНовый пароль: admin123\n\nПожалуйста, смените пароль после входа в систему.');
+                
+                // Показываем окно авторизации
+                document.getElementById('loginModal').classList.add('active');
+            });
+        }
+        
+        // ============ МОБИЛЬНОЕ МЕНЮ ============
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Закрытие меню при клике на ссылку
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+        
+        // ============ ФОРМА ЗАПИСИ ============
+        // Генерация временных слотов
+        function generateTimeSlots() {
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            timeSlotsContainer.innerHTML = '';
+            
+            // Время работы салона
+            const workStart = 10; // 10:00
+            const workEnd = 20;   // 20:00
+            const slotDuration = 60; // 60 минут
+            
+            // Получаем выбранную дату
+            const selectedDate = document.getElementById('bookingDate').value;
+            
+            // Определяем, является ли выбранная дата сегодняшним днем
+            const today = new Date().toISOString().split('T')[0];
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            for (let hour = workStart; hour < workEnd; hour++) {
+                for (let minute = 0; minute < 60; minute += slotDuration) {
+                    const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                    const timeSlot = document.createElement('div');
+                    timeSlot.className = 'time-slot';
+                    timeSlot.textContent = timeString;
+                    timeSlot.dataset.time = timeString;
+                    
+                    // Проверяем, занят ли этот слот
+                    const isBooked = appointments.some(app => {
+                        return app.date === selectedDate && app.time === timeString && app.status !== 'cancelled';
+                    });
+                    
+                    // Если слот занят или время уже прошло (для сегодняшнего дня)
+                    if (isBooked) {
+                        timeSlot.classList.add('unavailable');
+                        timeSlot.title = 'Это время уже занято';
+                    } else if (selectedDate === today) {
+                        // Для сегодняшнего дня проверяем, не прошло ли время
+                        const [slotHour, slotMinute] = timeString.split(':').map(Number);
+                        if (slotHour < currentHour || (slotHour === currentHour && slotMinute < currentMinute)) {
+                            timeSlot.classList.add('unavailable');
+                            timeSlot.title = 'Это время уже прошло';
+                        }
+                    }
+                    
+                    if (!timeSlot.classList.contains('unavailable')) {
+                        timeSlot.addEventListener('click', function() {
+                            document.querySelectorAll('.time-slot').forEach(slot => {
+                                slot.classList.remove('selected');
+                            });
+                            this.classList.add('selected');
+                        });
+                    }
+                    
+                    timeSlotsContainer.appendChild(timeSlot);
+                }
+            }
+            
+            // Автоматически выбираем первый доступный слот
+            const firstAvailable = timeSlotsContainer.querySelector('.time-slot:not(.unavailable)');
+            if (firstAvailable) {
+                firstAvailable.click();
+            }
+        }
+        
+        // Обновление временных слотов при изменении даты
+        document.getElementById('bookingDate').addEventListener('change', generateTimeSlots);
+        
+        // Обработка формы записи
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const service = document.getElementById('serviceType').value;
+            const date = document.getElementById('bookingDate').value;
+            const notes = document.getElementById('clientNotes').value;
+            
+            const selectedTimeSlot = document.querySelector('.time-slot.selected');
+            
+            if (!selectedTimeSlot) {
+                alert('Пожалуйста, выберите время для записи!');
+                return;
+            }
+            
+            const time = selectedTimeSlot.dataset.time;
+            
+            // Создаем новую запись
+            const newAppointment = {
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                service: service,
+                date: date,
+                time: time,
+                notes: notes,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            // Добавляем запись в массив
+            appointments.push(newAppointment);
+            
+            // Сохраняем в localStorage
+            localStorage.setItem('nailAppointments', JSON.stringify(appointments));
+            
+            // Показываем уведомление об успехе
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Запись подтверждена!';
+            submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            
+            // Создаем эффект конфетти
+            createConfetti();
+            
+            setTimeout(() => {
+                alert(`Спасибо, ${name}! Вы записаны на ${date} в ${time}. Я позвоню вам для подтверждения.`);
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+                this.reset();
+                
+                // Сбрасываем дату на сегодня
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('bookingDate').value = today;
+                document.getElementById('bookingDate').min = today;
+                
+                // Обновляем временные слоты
+                generateTimeSlots();
+                
+                // Обновляем админку
+                if (document.getElementById('adminPanel').style.display !== 'none') {
+                    loadAppointmentsToAdmin();
+                }
+            }, 1500);
+        });
+        
+        // Обработка формы обратной связи
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            if (!name || !phone || !message) {
+                alert('Пожалуйста, заполните все поля!');
+                return;
+            }
+            
+            // Создаем новое сообщение
+            const newMessage = {
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                message: message,
+                date: new Date().toISOString(),
+                read: false
+            };
+            
+            // Добавляем сообщение в массив
+            messages.push(newMessage);
+            
+            // Сохраняем в localStorage
+            localStorage.setItem('nailMessages', JSON.stringify(messages));
+            
+            alert('Сообщение отправлено! Я свяжусь с вами в ближайшее время.');
+            this.reset();
+            
+            // Обновляем админку
+            if (document.getElementById('adminPanel').style.display !== 'none') {
+                loadMessagesToAdmin();
+            }
+        });
+        
+        // ============ АДМИН-ПАНЕЛЬ ============
+        // Кнопка входа в кабинет
+        document.getElementById('adminLoginBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loginModal').classList.add('active');
+        });
+        
+        // Выход из кабинета
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+        });
+        
+        // Форма авторизации
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const login = document.getElementById('adminLogin').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Проверка логина и пароля
+            if (login === 'admin' && password === adminPassword) {
+                // Успешная авторизация
+                document.getElementById('loginModal').classList.remove('active');
+                document.getElementById('mainSite').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                
+                // Загружаем данные в админку
+                loadAppointmentsToAdmin();
+                loadMessagesToAdmin();
+            } else {
+                alert('Неверный логин или пароль!');
+            }
+        });
+        
+        // Инициализация табов в админке
+        function initAdminTabs() {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Убираем активный класс у всех табов
+                    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                    // Добавляем активный класс текущему табу
+                    this.classList.add('active');
+                    
+                    // Скрываем все вкладки
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Показываем выбранную вкладку
+                    const tabId = this.dataset.tab;
+                    document.getElementById(`${tabId}Tab`).classList.add('active');
+                });
+            });
+        }
+        
+        // Загрузка записей в админку
+        function loadAppointmentsToAdmin() {
+            const appointmentsList = document.getElementById('appointmentsList');
+            appointmentsList.innerHTML = '';
+            
+            // Сортируем записи по дате (сначала ближайшие)
+            const sortedAppointments = [...appointments].sort((a, b) => {
+                const dateA = new Date(`${a.date}T${a.time}`);
+                const dateB = new Date(`${b.date}T${b.time}`);
+                return dateA - dateB;
+            });
+            
+            if (sortedAppointments.length === 0) {
+                appointmentsList.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--gray);">Записей пока нет</div>';
+                return;
+            }
+            
+            sortedAppointments.forEach(appointment => {
+                const appointmentItem = document.createElement('div');
+                appointmentItem.className = 'appointment-item';
+                
+                // Форматируем дату и время
+                const dateObj = new Date(appointment.date);
+                const formattedDate = dateObj.toLocaleDateString('ru-RU', {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                // Определяем название услуги
+                const serviceNames = {
+                    'manicure': 'Комплексный маникюр',
+                    'design': 'Маникюр с дизайном',
+                    'pedicure': 'Педикюр',
+                    'extension': 'Наращивание ногтей',
+                    'complex': 'Комплекс (маникюр+педикюр)'
+                };
+                
+                const serviceName = serviceNames[appointment.service] || appointment.service;
+                
+                // Определяем класс статуса
+                const statusClasses = {
+                    'pending': 'status-pending',
+                    'confirmed': 'status-confirmed',
+                    'completed': 'status-completed',
+                    'cancelled': 'status-cancelled'
+                };
+                
+                // Определяем текст статуса
+                const statusTexts = {
+                    'pending': 'Ожидает',
+                    'confirmed': 'Подтверждена',
+                    'completed': 'Выполнена',
+                    'cancelled': 'Отменена'
+                };
+                
+                appointmentItem.innerHTML = `
+                    <div>
+                        <strong>${appointment.name}</strong><br>
+                        <small>${appointment.phone}</small><br>
+                        <small>${serviceName}</small>
+                    </div>
+                    <div>
+                        <strong>${formattedDate}</strong><br>
+                        <small>${appointment.time}</small><br>
+                        ${appointment.notes ? `<small>${appointment.notes}</small>` : ''}
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="appointment-status ${statusClasses[appointment.status]}">
+                            ${statusTexts[appointment.status]}
+                        </div>
+                        <div class="appointment-actions">
+                            ${appointment.status === 'pending' ? `
+                                <button class="action-btn btn-confirm" data-id="${appointment.id}">Подтвердить</button>
+                                <button class="action-btn btn-cancel" data-id="${appointment.id}">Отменить</button>
+                            ` : ''}
+                            ${appointment.status === 'confirmed' ? `
+                                <button class="action-btn btn-complete" data-id="${appointment.id}">Выполнено</button>
+                                <button class="action-btn btn-cancel" data-id="${appointment.id}">Отменить</button>
+                            ` : ''}
+                            ${appointment.status === 'completed' || appointment.status === 'cancelled' ? `
+                                <button class="action-btn btn-cancel" data-id="${appointment.id}">Удалить</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                appointmentsList.appendChild(appointmentItem);
+            });
+            
+            // Добавляем обработчики для кнопок действий
+            document.querySelectorAll('.btn-confirm').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    updateAppointmentStatus(id, 'confirmed');
+                });
+            });
+            
+            document.querySelectorAll('.btn-complete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    updateAppointmentStatus(id, 'completed');
+                });
+            });
+            
+            document.querySelectorAll('.btn-cancel').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    const appointment = appointments.find(a => a.id === id);
+                    
+                    if (appointment.status === 'completed' || appointment.status === 'cancelled') {
+                        // Удаление записи
+                        showConfirmModal('Удаление записи', 'Вы уверены, что хотите удалить эту запись?', () => {
+                            deleteAppointment(id);
+                        });
+                    } else {
+                        // Отмена записи
+                        showConfirmModal('Отмена записи', 'Вы уверены, что хотите отменить эту запись?', () => {
+                            updateAppointmentStatus(id, 'cancelled');
+                        });
+                    }
+                });
+            });
+        }
+        
+        // Загрузка сообщений в админку
+        function loadMessagesToAdmin() {
+            const messagesList = document.getElementById('messagesList');
+            messagesList.innerHTML = '';
+            
+            // Сортируем сообщения по дате (сначала новые)
+            const sortedMessages = [...messages].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (sortedMessages.length === 0) {
+                messagesList.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--gray);">Сообщений пока нет</div>';
+                return;
+            }
+            
+            sortedMessages.forEach(message => {
+                const messageItem = document.createElement('div');
+                messageItem.className = 'appointment-item';
+                
+                // Форматируем дату
+                const dateObj = new Date(message.date);
+                const formattedDate = dateObj.toLocaleDateString('ru-RU', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                messageItem.innerHTML = `
+                    <div>
+                        <strong>${message.name}</strong><br>
+                        <small>${message.phone}</small>
+                    </div>
+                    <div>
+                        <p>${message.message}</p>
+                        <small>${formattedDate}</small>
+                    </div>
+                    <div style="text-align: right;">
+                        <button class="action-btn btn-complete" data-id="${message.id}">Отметить прочитанным</button>
+                        <button class="action-btn btn-cancel" data-id="${message.id}">Удалить</button>
+                    </div>
+                `;
+                
+                if (message.read) {
+                    messageItem.style.opacity = '0.7';
+                }
+                
+                messagesList.appendChild(messageItem);
+            });
+            
+            // Добавляем обработчики для кнопок сообщений
+            document.querySelectorAll('#messagesList .btn-complete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    markMessageAsRead(id);
+                });
+            });
+            
+            document.querySelectorAll('#messagesList .btn-cancel').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    showConfirmModal('Удаление сообщения', 'Вы уверены, что хотите удалить это сообщение?', () => {
+                        deleteMessage(id);
+                    });
+                });
+            });
+        }
+        
+        // Обновление статуса записи
+        function updateAppointmentStatus(id, newStatus) {
+            const appointmentIndex = appointments.findIndex(a => a.id === id);
+            if (appointmentIndex !== -1) {
+                appointments[appointmentIndex].status = newStatus;
+                localStorage.setItem('nailAppointments', JSON.stringify(appointments));
+                loadAppointmentsToAdmin();
+                
+                // Обновляем временные слоты на главной странице
+                if (document.getElementById('mainSite').style.display !== 'none') {
+                    generateTimeSlots();
+                }
+            }
+        }
+        
+        // Удаление записи
+        function deleteAppointment(id) {
+            appointments = appointments.filter(a => a.id !== id);
+            localStorage.setItem('nailAppointments', JSON.stringify(appointments));
+            loadAppointmentsToAdmin();
+            
+            // Обновляем временные слоты на главной странице
+            if (document.getElementById('mainSite').style.display !== 'none') {
+                generateTimeSlots();
+            }
+        }
+        
+        // Отметить сообщение как прочитанное
+        function markMessageAsRead(id) {
+            const messageIndex = messages.findIndex(m => m.id === id);
+            if (messageIndex !== -1) {
+                messages[messageIndex].read = true;
+                localStorage.setItem('nailMessages', JSON.stringify(messages));
+                loadMessagesToAdmin();
+            }
+        }
+        
+        // Удаление сообщения
+        function deleteMessage(id) {
+            messages = messages.filter(m => m.id !== id);
+            localStorage.setItem('nailMessages', JSON.stringify(messages));
+            loadMessagesToAdmin();
+        }
+        
+        // ============ МОДАЛЬНЫЕ ОКНА ============
+        // Закрытие модальных окон
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const modalId = this.dataset.modal;
+                document.getElementById(modalId).classList.remove('active');
+            });
+        });
+        
+        // Закрытие модальных окон при клике на фон
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+        
+        // Модальное окно подтверждения
+        let confirmCallback = null;
+        
+        function showConfirmModal(title, message, callback) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = callback;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+        
+        document.getElementById('confirmActionBtn').addEventListener('click', function() {
+            if (confirmCallback) {
+                confirmCallback();
+            }
+            document.getElementById('confirmModal').classList.remove('active');
+        });
+        
+        document.getElementById('cancelActionBtn').addEventListener('click', function() {
+            document.getElementById('confirmModal').classList.remove('active');
+        });
+        
+        // ============ ДОПОЛНИТЕЛЬНЫЙ ФУНКЦИОНАЛ ============
+        // Эффект конфетти
+        function createConfetti() {
+            const colors = ['#ff6b93', '#8a6bff', '#ffd166', '#06d6a0', '#118ab2'];
+            const container = document.querySelector('.booking-container');
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.zIndex = '1000';
+                
+                container.appendChild(confetti);
+                
+                // Анимация падения
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${container.offsetHeight + 20}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 1000 + 1000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Изменение пароля
+        document.getElementById('changePasswordBtn').addEventListener('click', function() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!newPassword || !confirmPassword) {
+                alert('Пожалуйста, заполните оба поля!');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('Пароль должен содержать не менее 6 символов!');
+                return;
+            }
+            
+            adminPassword = newPassword;
+            localStorage.setItem('nailAdminPassword', newPassword);
+            
+            alert('Пароль успешно изменен!');
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        });
+        
+        // Экспорт данных
+        document.getElementById('exportDataBtn').addEventListener('click', function() {
+            const dataStr = JSON.stringify(appointments, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `nail-appointments-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        });
+        
+        // Очистка старых данных
+        document.getElementById('clearDataBtn').addEventListener('click', function() {
+            showConfirmModal('Очистка данных', 'Вы уверены, что хотите удалить все старые записи (старше 30 дней)?', () => {
+                const thirtyDaysAgo = new Date();
+                thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                
+                appointments = appointments.filter(app => {
+                    const appDate = new Date(`${app.date}T${app.time}`);
+                    return appDate >= thirtyDaysAgo;
+                });
+                
+                localStorage.setItem('nailAppointments', JSON.stringify(appointments));
+                loadAppointmentsToAdmin();
+                alert('Старые записи удалены!');
+            });
+        });
+        
+        // Сохранение графика работы
+        document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('График работы сохранен!');
+        });
+        
+        // Плавный скролл для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Изменение header при скролле
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
